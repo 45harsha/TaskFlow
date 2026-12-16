@@ -342,8 +342,19 @@ npm run build
 
 ## AI Development Experience
 
-The **Code0 VS Code extension** was used strictly to explore, review, and understand the existing TaskFlow codebase. All Code0 interactions were analysis and documentation only—Code0 was not used to generate or modify application code.
+The **Code0 VS Code extension** was used strictly to explore, review, and understand the existing TaskFlow codebase. All Code0 interactions were analysis and documentation sessions only—Code0 did not generate code, modify source files, run tests, or fix bugs.
 
-1. **Authentication Flow Analysis** — Reviewed user registration, login, JWT generation and verification, `bcryptjs` password hashing, and protected frontend/backend routes.
-2. **Full-Stack Architecture Review** — Identified and mapped frontend components, backend MVC structure, Mongoose database models, REST API routes, and middleware flow.
-3. **Project and Task Authorization Review** — Examined user ownership relationships, CRUD operations, input validation rules, and centralized error handling.
+### 1. Authentication Flow Analysis
+- **How Code0 helped:** Mapped the end-to-end authentication sequence across the backend controllers, middleware, token helper, and frontend session context so each security boundary could be reviewed systematically.
+- **What I independently verified:** Inspected `registerUser`, `loginUser`, and `getMe` in `server/controllers/authController.js`, the `bcryptjs` pre-save hook and `matchPassword` method in `server/models/User.js`, `generateToken` in `server/utils/generateToken.js`, the `protect` middleware in `server/middleware/authMiddleware.js`, and the Axios Bearer-token interceptor and `AuthProvider` in `client/src/api/axios.js` and `client/src/context/AuthContext.jsx`.
+- **Outcome:** Confirmed that password hashes (`select: false` plus `formatUserResponse`) are excluded from API payloads, JWT Bearer headers protect private endpoints, and `/login` and `/register` routes are guarded via `PublicRoute` and `ProtectedRoute`.
+
+### 2. Full-Stack Architecture Review
+- **How Code0 helped:** Summarized how the React + Vite frontend communicates with the decoupled Express + Mongoose MVC layers, helping organize the system overview and folder documentation.
+- **What I independently verified:** Inspected `server/app.js` (CORS setup, `/api/auth`, `/api/projects`, `/api/tasks`, and `/api/dashboard` route mounting), `server/server.js`, `server/config/db.js` (`connectDB`), `server/controllers/dashboardController.js` (`getDashboardStats`), and `client/src/App.jsx` along with the modular `client/src/api/` and `client/src/pages/` files.
+- **Outcome:** Verified a clean separation between Express app setup (`app.js`) and server startup (`server.js`), real MongoDB aggregations driving dashboard metrics, and accurately documented the architecture and file tree in `README.md`.
+
+### 3. Project and Task Authorization Review
+- **How Code0 helped:** Highlighted all ownership checks, date/ID validation paths, and centralized error-handling branches across project and task endpoints for audit readiness.
+- **What I independently verified:** Inspected `getProjectById`, `updateProject`, and `deleteProject` in `server/controllers/projectController.js`, `verifyOwnedProject`, `getTasks`, `createTask`, `updateTask`, and `deleteTask` in `server/controllers/taskController.js`, `assertValidObjectId` and `parseValidDate` in `server/utils/helpers.js`, and `errorHandler` in `server/middleware/errorMiddleware.js`.
+- **Outcome:** Confirmed that every project and task mutation verifies `user` ownership (`403 Forbidden` on cross-user access), deleting a project cleans up its associated tasks (`Task.deleteMany`), and malformed ObjectIds or validation errors are normalized into consistent JSON error responses.
