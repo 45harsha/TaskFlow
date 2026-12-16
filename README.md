@@ -64,6 +64,12 @@ TaskFlow follows a decoupled client–server **MVC-style** architecture:
 Frigga/
 ├── .gitignore
 ├── README.md
+├── docs/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── project-details.png
+│       ├── projects.png
+│       └── tasks.png
 ├── client/
 │   ├── .env.example
 │   ├── index.html
@@ -312,11 +318,17 @@ npm run build
 
 ## Screenshots
 
-> *Add screenshots of the live running application here after capturing them:*
-- `docs/screenshots/dashboard.png` — Dashboard KPI cards, distributions, and recent items
-- `docs/screenshots/projects.png` — Projects list with progress indicators
-- `docs/screenshots/project-details.png` — Project details and associated tasks
-- `docs/screenshots/tasks.png` — Task filters, search, priority/status badges, and inline status updates
+### Dashboard
+![TaskFlow Dashboard](docs/screenshots/dashboard.png)
+
+### Projects
+![TaskFlow Projects](docs/screenshots/projects.png)
+
+### Project Details
+![TaskFlow Project Details](docs/screenshots/project-details.png)
+
+### Tasks
+![TaskFlow Tasks](docs/screenshots/tasks.png)
 
 ---
 
