@@ -340,12 +340,10 @@ npm run build
 
 ---
 
-## Code0 AI Development Experience
+## AI Development Experience
 
-> **[TO BE COMPLETED BY AUTHOR AFTER VERIFYING CODE0 IN VS CODE]**
->
-> Document 3–5 genuine activities performed using the **Code0 VS Code extension** during verification/refinement (for example: code review, test explanation, refactoring suggestions, or debugging checks).
->
-> 1. *Activity 1:* `[Describe actual Code0 prompt/action and verified outcome]`
-> 2. *Activity 2:* `[Describe actual Code0 prompt/action and verified outcome]`
-> 3. *Activity 3:* `[Describe actual Code0 prompt/action and verified outcome]`
+The **Code0 VS Code extension** was used strictly to explore, review, and understand the existing TaskFlow codebase. All Code0 interactions were analysis and documentation only—Code0 was not used to generate or modify application code.
+
+1. **Authentication Flow Analysis** — Reviewed user registration, login, JWT generation and verification, `bcryptjs` password hashing, and protected frontend/backend routes.
+2. **Full-Stack Architecture Review** — Identified and mapped frontend components, backend MVC structure, Mongoose database models, REST API routes, and middleware flow.
+3. **Project and Task Authorization Review** — Examined user ownership relationships, CRUD operations, input validation rules, and centralized error handling.
